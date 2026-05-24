@@ -1,0 +1,1841 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Palavras & Fala | Curso de Escrita Refinada</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FAFAF8;
+      --bg-alt: #F3F1ED;
+      --text: #1A1A1A;
+      --text-light: #6B6560;
+      --text-muted: #9E9790;
+      --accent: #B8956A;
+      --accent-light: #D4B896;
+      --accent-dark: #8C7050;
+      --white: #FFFFFF;
+      --card: #FFFFFF;
+      --border: #E8E4DF;
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.04);
+      --shadow-md: 0 8px 30px rgba(0,0,0,0.06);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.08);
+      --shadow-xl: 0 30px 80px rgba(0,0,0,0.12);
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+      --font-serif: 'Playfair Display', serif;
+      --font-sans: 'Inter', sans-serif;
+      --font-hand: 'Caveat', cursive;
+      --ease: cubic-bezier(0.25, 0.8, 0.25, 1);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 500; line-height: 1.15; }
+    p { font-weight: 300; }
+
+    .container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .text-center { text-align: center; }
+
+    /* ===================== NAVBAR ===================== */
+    nav {
+      position: fixed; top: 0; left: 0; width: 100%;
+      padding: 1.2rem 2rem;
+      background: rgba(250,250,248,0.8);
+      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+      z-index: 1000;
+      border-bottom: 1px solid rgba(232,228,223,0.6);
+      display: flex; justify-content: space-between; align-items: center;
+      transition: all 0.4s var(--ease);
+    }
+    nav.scrolled {
+      padding: 0.8rem 2rem;
+      box-shadow: var(--shadow-sm);
+    }
+    .logo {
+      font-family: var(--font-serif); font-size: 1.3rem; letter-spacing: -0.3px; color: var(--text);
+      text-decoration: none; display: flex; align-items: center; gap: 0.5rem;
+    }
+    .logo .hand { font-size: 1.5rem; color: var(--accent); }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a {
+      text-decoration: none; color: var(--text-light); font-size: 0.85rem;
+      font-weight: 400; letter-spacing: 0.5px; text-transform: uppercase;
+      transition: color 0.3s var(--ease); position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 1px;
+      background: var(--accent); transition: width 0.3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      padding: 0.6rem 1.4rem; background: var(--text); color: var(--white) !important;
+      border-radius: 50px; font-weight: 500; text-transform: none !important; letter-spacing: 0 !important;
+      transition: all 0.3s var(--ease) !important;
+    }
+    .nav-cta:hover { background: var(--accent) !important; transform: translateY(-1px); }
+    .nav-cta::after { display: none !important; }
+
+    /* Mobile Menu */
+    .menu-toggle {
+      display: none; background: none; border: none; cursor: pointer; padding: 0.5rem;
+      width: 36px; height: 36px; position: relative;
+    }
+    .menu-toggle span {
+      display: block; width: 22px; height: 2px; background: var(--text);
+      position: absolute; left: 7px; transition: all 0.3s var(--ease);
+    }
+    .menu-toggle span:nth-child(1) { top: 10px; }
+    .menu-toggle span:nth-child(2) { top: 17px; }
+    .menu-toggle span:nth-child(3) { top: 24px; }
+    .menu-toggle.active span:nth-child(1) { top: 17px; transform: rotate(45deg); }
+    .menu-toggle.active span:nth-child(2) { opacity: 0; }
+    .menu-toggle.active span:nth-child(3) { top: 17px; transform: rotate(-45deg); }
+
+    .mobile-menu {
+      display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100vh;
+      background: rgba(250,250,248,0.98); backdrop-filter: blur(30px);
+      z-index: 999; flex-direction: column; justify-content: center; align-items: center; gap: 2rem;
+      opacity: 0; transition: opacity 0.4s var(--ease);
+    }
+    .mobile-menu.open { display: flex; opacity: 1; }
+    .mobile-menu a {
+      font-family: var(--font-serif); font-size: 2rem; color: var(--text);
+      text-decoration: none; transition: color 0.3s;
+    }
+    .mobile-menu a:hover { color: var(--accent); }
+
+    /* ===================== HERO ===================== */
+    #hero {
+      min-height: 100vh; display: flex; flex-direction: column;
+      justify-content: center; align-items: center; text-align: center;
+      padding: 8rem 2rem 4rem; position: relative; overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .hero-bg .orb {
+      position: absolute; border-radius: 50%; filter: blur(80px); opacity: 0.15;
+    }
+    .orb-1 { width: 500px; height: 500px; background: var(--accent); top: -10%; right: -5%; animation: orbFloat 12s ease-in-out infinite; }
+    .orb-2 { width: 350px; height: 350px; background: #C4A882; bottom: 10%; left: -5%; animation: orbFloat 15s ease-in-out infinite reverse; }
+    .orb-3 { width: 200px; height: 200px; background: var(--accent-light); top: 40%; left: 30%; animation: orbFloat 10s ease-in-out infinite; }
+
+    @keyframes orbFloat {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -20px) scale(1.05); }
+      66% { transform: translate(-20px, 15px) scale(0.95); }
+    }
+
+    .hero-content { position: relative; z-index: 1; max-width: 800px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.5rem 1.2rem; background: rgba(184,149,106,0.1);
+      border: 1px solid rgba(184,149,106,0.2); border-radius: 50px;
+      font-size: 0.75rem; font-weight: 500; color: var(--accent-dark);
+      letter-spacing: 1px; text-transform: uppercase; margin-bottom: 2rem;
+      animation: fadeInDown 0.8s var(--ease-out) both;
+    }
+    .hero-badge .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.5); }
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6vw, 4.5rem); margin-bottom: 1.5rem;
+      animation: fadeInUp 0.8s var(--ease-out) 0.2s both;
+    }
+    .hero-title .line { display: block; }
+    .hero-title .hand-word { font-family: var(--font-hand); font-size: 1.15em; color: var(--accent); font-weight: 600; }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.15rem); color: var(--text-light);
+      max-width: 560px; margin: 0 auto 2.5rem; line-height: 1.8;
+      animation: fadeInUp 0.8s var(--ease-out) 0.4s both;
+    }
+
+    .hero-actions {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeInUp 0.8s var(--ease-out) 0.6s both;
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 1rem 2rem; border: none; border-radius: 50px;
+      font-family: var(--font-sans); font-size: 0.95rem; font-weight: 500;
+      cursor: pointer; transition: all 0.35s var(--ease);
+      text-decoration: none; position: relative; overflow: hidden;
+    }
+    .btn-primary {
+      background: var(--text); color: var(--white);
+      box-shadow: 0 4px 15px rgba(26,26,26,0.2);
+    }
+    .btn-primary:hover {
+      background: var(--accent); transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(184,149,106,0.35);
+    }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent); color: var(--accent); transform: translateY(-2px);
+    }
+
+    .hero-stats {
+      display: flex; justify-content: center; gap: 3rem; margin-top: 4rem;
+      animation: fadeInUp 0.8s var(--ease-out) 0.8s both;
+    }
+    .hero-stat { text-align: center; }
+    .hero-stat .num {
+      font-family: var(--font-serif); font-size: 2.2rem; color: var(--text);
+      font-weight: 600; line-height: 1;
+    }
+    .hero-stat .label {
+      font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;
+      letter-spacing: 1px; margin-top: 0.3rem;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===================== SECTION COMMON ===================== */
+    section { padding: 6rem 0; }
+    .section-label {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 2px;
+      text-transform: uppercase; color: var(--accent); margin-bottom: 1rem;
+    }
+    .section-label::before { content: ''; width: 20px; height: 1px; background: var(--accent); }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 1rem;
+    }
+    .section-desc {
+      font-size: 1.05rem; color: var(--text-light); max-width: 600px; line-height: 1.8;
+    }
+    .section-desc.centered { margin: 0 auto; }
+
+    /* ===================== PROMO SECTION ===================== */
+    #sobre { background: var(--bg-alt); }
+
+    .promo-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem; margin-top: 3rem;
+    }
+
+    .promo-card {
+      background: var(--card); padding: 2.5rem 2rem; border-radius: var(--radius-lg);
+      border: 1px solid var(--border); transition: all 0.4s var(--ease);
+      position: relative; overflow: hidden;
+    }
+    .promo-card::before {
+      content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 0.4s var(--ease);
+    }
+    .promo-card:hover::before { transform: scaleX(1); }
+    .promo-card:hover {
+      transform: translateY(-4px); box-shadow: var(--shadow-lg);
+      border-color: rgba(184,149,106,0.3);
+    }
+
+    .promo-icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(184,149,106,0.1); display: flex;
+      align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1.2rem;
+    }
+
+    .promo-card h3 { font-size: 1.2rem; margin-bottom: 0.7rem; font-weight: 600; }
+    .promo-card p { color: var(--text-light); font-size: 0.9rem; line-height: 1.7; }
+
+    /* ===================== COUPON SECTION ===================== */
+    #cupom { position: relative; overflow: hidden; }
+
+    .coupon-wrapper {
+      max-width: 700px; margin: 0 auto; text-align: center;
+      background: var(--card); border-radius: var(--radius-xl);
+      padding: 3.5rem 2.5rem; box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border); position: relative;
+    }
+    .coupon-wrapper::before {
+      content: ''; position: absolute; inset: -1px;
+      border-radius: var(--radius-xl); padding: 1px;
+      background: linear-gradient(135deg, var(--accent-light), transparent, var(--accent-light));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .price-display {
+      margin: 2rem 0; padding: 1.5rem;
+      background: var(--bg-alt); border-radius: var(--radius-md);
+    }
+    .price-original {
+      font-size: 1.2rem; color: var(--text-muted);
+      text-decoration: line-through; font-weight: 400;
+    }
+    .price-final {
+      font-family: var(--font-serif); font-size: 3rem;
+      font-weight: 700; color: var(--accent); line-height: 1;
+    }
+    .price-final.free { color: #2E8B57; }
+    .price-note { font-size: 0.8rem; color: var(--text-muted); margin-top: 0.5rem; }
+
+    .coupon-input-group {
+      display: flex; gap: 0.75rem; margin-top: 1.5rem;
+      max-width: 480px; margin-left: auto; margin-right: auto;
+    }
+    .coupon-input {
+      flex: 1; padding: 1rem 1.3rem; border: 2px solid var(--border);
+      border-radius: var(--radius-sm); font-family: var(--font-sans);
+      font-size: 1rem; outline: none; transition: border-color 0.3s;
+      background: var(--bg);
+    }
+    .coupon-input:focus { border-color: var(--accent); }
+    .coupon-input:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .btn-apply {
+      padding: 1rem 1.8rem; background: var(--text); color: var(--white);
+      border: none; border-radius: var(--radius-sm); font-family: var(--font-sans);
+      font-size: 0.9rem; font-weight: 500; cursor: pointer;
+      transition: all 0.3s var(--ease); white-space: nowrap;
+    }
+    .btn-apply:hover { background: var(--accent); }
+    .btn-apply.active { background: #2E8B57; cursor: default; }
+
+    .coupon-msg {
+      margin-top: 1rem; font-size: 0.85rem; min-height: 1.5rem;
+      transition: all 0.3s;
+    }
+    .coupon-msg.success { color: #2E8B57; font-weight: 500; }
+    .coupon-msg.error { color: #D9534F; font-weight: 500; }
+
+    /* ===================== LOCKED MODULES ===================== */
+    #modulos { background: var(--bg-alt); }
+
+    .modules-locked {
+      text-align: center; padding: 4rem 2rem;
+    }
+    .lock-icon {
+      width: 80px; height: 80px; margin: 0 auto 1.5rem;
+      background: rgba(184,149,106,0.1); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2rem; animation: lockPulse 3s ease-in-out infinite;
+    }
+    @keyframes lockPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(184,149,106,0.2); }
+      50% { transform: scale(1.05); box-shadow: 0 0 0 15px rgba(184,149,106,0); }
+    }
+
+    .modules-locked h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+    .modules-locked p { color: var(--text-light); max-width: 400px; margin: 0 auto 1.5rem; font-size: 0.95rem; }
+
+    /* ===================== MODULE VIEWER ===================== */
+    .modules-viewer { display: none; }
+    .modules-viewer.active { display: block; }
+
+    .module-top-bar {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 2rem; flex-wrap: wrap; gap: 1rem;
+    }
+    .module-counter {
+      font-family: var(--font-serif); font-size: 1.1rem; color: var(--text);
+    }
+    .module-counter span { color: var(--accent); font-weight: 600; }
+
+    .progress-track {
+      flex: 1; max-width: 300px; height: 6px;
+      background: var(--border); border-radius: 3px; overflow: hidden;
+    }
+    .progress-bar-inner {
+      height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-light));
+      border-radius: 3px; transition: width 0.6s var(--ease-out);
+    }
+
+    .module-card {
+      background: var(--card); border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+      overflow: hidden; transition: all 0.5s var(--ease-out);
+    }
+
+    .module-header {
+      padding: 2.5rem 2.5rem 1.5rem; text-align: center;
+      background: linear-gradient(180deg, rgba(184,149,106,0.05), transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .module-number {
+      font-family: var(--font-hand); font-size: 1.6rem; color: var(--accent);
+      font-weight: 600; margin-bottom: 0.3rem;
+    }
+    .module-title {
+      font-size: 1.5rem; font-weight: 600;
+    }
+
+    .module-body {
+      padding: 2rem 2.5rem 2.5rem;
+    }
+    .module-lines {
+      font-size: 0.95rem; line-height: 2; color: var(--text);
+      font-weight: 300;
+    }
+    .module-lines .line-item {
+      padding: 0.35rem 0; border-bottom: 1px solid rgba(232,228,223,0.4);
+      opacity: 0; transform: translateX(-10px);
+      animation: lineReveal 0.4s var(--ease-out) forwards;
+    }
+    .module-lines .line-item:last-child { border-bottom: none; }
+
+    @keyframes lineReveal {
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .module-nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 1.5rem 2.5rem; background: var(--bg-alt);
+      border-top: 1px solid var(--border);
+    }
+    .btn-mod {
+      padding: 0.7rem 1.5rem; border-radius: 50px; font-family: var(--font-sans);
+      font-size: 0.85rem; font-weight: 500; cursor: pointer;
+      transition: all 0.3s var(--ease); display: inline-flex;
+      align-items: center; gap: 0.4rem;
+    }
+    .btn-mod-prev {
+      background: transparent; color: var(--text-light);
+      border: 1.5px solid var(--border);
+    }
+    .btn-mod-prev:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-mod-prev:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .btn-mod-next {
+      background: var(--text); color: var(--white); border: none;
+    }
+    .btn-mod-next:hover { background: var(--accent); transform: translateY(-1px); }
+
+    /* ===================== FEATURES ===================== */
+    .features-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 1px; background: var(--border); margin-top: 3rem;
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .feature-item {
+      background: var(--card); padding: 2.5rem 2rem; text-align: center;
+      transition: background 0.3s;
+    }
+    .feature-item:hover { background: var(--bg-alt); }
+    .feature-num {
+      font-family: var(--font-serif); font-size: 2.5rem;
+      color: var(--accent-light); font-weight: 700; line-height: 1; margin-bottom: 0.5rem;
+    }
+    .feature-label {
+      font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px;
+      color: var(--text-muted); font-weight: 500;
+    }
+
+    /* ===================== TESTIMONIAL ===================== */
+    .testimonial {
+      max-width: 700px; margin: 3rem auto 0; text-align: center;
+      padding: 3rem 2rem; position: relative;
+    }
+    .testimonial::before {
+      content: '"'; font-family: var(--font-serif); font-size: 6rem;
+      color: var(--accent-light); position: absolute; top: 0; left: 50%;
+      transform: translateX(-50%); line-height: 1; opacity: 0.4;
+    }
+    .testimonial p {
+      font-family: var(--font-serif); font-size: 1.2rem;
+      font-style: italic; line-height: 1.8; color: var(--text);
+    }
+    .testimonial .author {
+      margin-top: 1.5rem; font-family: var(--font-sans);
+      font-style: normal; font-size: 0.8rem; color: var(--text-muted);
+      letter-spacing: 1px; text-transform: uppercase;
+    }
+
+    /* ===================== CTA FINAL ===================== */
+    #cta { text-align: center; padding: 5rem 0; }
+    .cta-box {
+      max-width: 650px; margin: 0 auto; padding: 4rem 3rem;
+      background: var(--text); border-radius: var(--radius-xl);
+      color: var(--white); position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+      content: ''; position: absolute; top: -50%; right: -20%;
+      width: 300px; height: 300px; border-radius: 50%;
+      background: rgba(184,149,106,0.15); filter: blur(60px);
+    }
+    .cta-box h2 { font-size: clamp(1.8rem, 3vw, 2.5rem); margin-bottom: 1rem; position: relative; }
+    .cta-box p { color: rgba(255,255,255,0.7); margin-bottom: 2rem; position: relative; font-size: 1rem; }
+    .cta-box .btn-primary { background: var(--accent); color: var(--text); }
+    .cta-box .btn-primary:hover { background: var(--white); transform: translateY(-2px); }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      padding: 3rem 2rem; text-align: center;
+      border-top: 1px solid var(--border);
+    }
+    .footer-brand {
+      font-family: var(--font-serif); font-size: 1.2rem;
+      margin-bottom: 0.5rem;
+    }
+    .footer-tagline {
+      font-family: var(--font-hand); font-size: 1.3rem;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .footer-copy { font-size: 0.75rem; color: var(--text-muted); }
+
+    /* ===================== SCROLL REVEAL ===================== */
+    .reveal {
+      opacity: 0; transform: translateY(40px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .menu-toggle { display: block; }
+
+      #hero { padding: 7rem 1.5rem 3rem; min-height: auto; padding-bottom: 4rem; }
+      .hero-title { font-size: 2.2rem; }
+      .hero-sub { font-size: 0.95rem; }
+      .hero-stats { gap: 2rem; }
+      .hero-stat .num { font-size: 1.6rem; }
+
+      section { padding: 4rem 0; }
+      .container { padding: 0 1.5rem; }
+
+      .promo-grid { grid-template-columns: 1fr; gap: 1rem; }
+      .promo-card { padding: 2rem 1.5rem; }
+
+      .coupon-wrapper { padding: 2.5rem 1.5rem; }
+      .coupon-input-group { flex-direction: column; }
+      .btn-apply { width: 100%; }
+      .price-final { font-size: 2.2rem; }
+
+      .features-grid { grid-template-columns: repeat(2, 1fr); }
+      .feature-item { padding: 1.5rem 1rem; }
+      .feature-num { font-size: 1.8rem; }
+
+      .module-header { padding: 1.5rem 1.5rem 1rem; }
+      .module-body { padding: 1.5rem; }
+      .module-nav { padding: 1rem 1.5rem; }
+      .module-lines { font-size: 0.88rem; }
+
+      .cta-box { padding: 2.5rem 1.5rem; }
+      .cta-box h2 { font-size: 1.6rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 1.9rem; }
+      .hero-actions { flex-direction: column; width: 100%; }
+      .hero-actions .btn { width: 100%; justify-content: center; }
+      .hero-stats { flex-direction: column; gap: 1rem; }
+      .module-top-bar { flex-direction: column; align-items: flex-start; }
+      .progress-track { max-width: 100%; width: 100%; }
+    }
+
+    /* ===================== SCROLLBAR ===================== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent-light); border-radius: 3px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    /* ===================== SELECTION ===================== */
+    ::selection { background: rgba(184,149,106,0.25); color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <a href="#hero" class="logo">Palavras <span class="hand">&</span> Fala</a>
+    <div class="nav-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#detalhes">Detalhes</a>
+      <a href="#cupom">Cupom</a>
+      <a href="#modulos">Módulos</a>
+      <a href="#cupom" class="nav-cta">Acesso Gratuito</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#sobre" onclick="closeMenu()">Sobre</a>
+    <a href="#detalhes" onclick="closeMenu()">Detalhes</a>
+    <a href="#cupom" onclick="closeMenu()">Cupom</a>
+    <a href="#modulos" onclick="closeMenu()">Módulos</a>
+  </div>
+
+  <!-- HERO -->
+  <header id="hero">
+    <div class="hero-bg">
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+    </div>
+    <div class="hero-content">
+      <div class="hero-badge"><span class="dot"></span> 30 módulos · 1000 linhas · Gratuito</div>
+      <h1 class="hero-title">
+        <span class="line">Domine a <span class="hand-word">palavra,</span></span>
+        <span class="line">a vírgula, o ponto</span>
+        <span class="line">e a <span class="hand-word">beleza</span> da escrita</span>
+      </h1>
+      <p class="hero-sub">Um curso para quem deseja transformar cada frase em precisão, cada parágrafo em clareza, cada texto em arte. Para escritores, estudantes, profissionais e curiosos.</p>
+      <div class="hero-actions">
+        <a href="#cupom" class="btn btn-primary">Desbloquear Acesso Gratuito</a>
+        <a href="#sobre" class="btn btn-outline">Saiba Mais</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="num">30</div>
+          <div class="label">Módulos</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">1000</div>
+          <div class="label">Linhas de conteúdo</div>
+        </div>
+        <div class="hero-stat">
+          <div class="num">∞</div>
+          <div class="label">Prática</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SOBRE / PROMO -->
+  <section id="sobre">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label reveal">Por que este curso</span>
+        <h2 class="section-title reveal">A linguagem é a arquitetura<br>do pensamento</h2>
+        <p class="section-desc centered reveal">Não ensinamos regras. Cultivamos precisão, ritmo e clareza. Cada módulo foi desenhado para ser lido com calma, relido com atenção e praticado até virar instinto.</p>
+      </div>
+
+      <div class="promo-grid">
+        <div class="promo-card reveal reveal-delay-1">
+          <div class="promo-icon">✦</div>
+          <h3>Teoria que respira</h3>
+          <p>Nada de decoreiras. Entenda a lógica por trás de cada vírgula, cada escolha lexical, cada ponto final. A gramática é a arquitetura do pensamento, não a sua prisão.</p>
+        </div>
+        <div class="promo-card reveal reveal-delay-2">
+          <div class="promo-icon">◈</div>
+          <h3>Prática consciente</h3>
+          <p>Exercícios mentais, reescritas guiadas e análise de ritmo para treinar o ouvido e o olhar crítico. Cada módulo contém trinta e duas linhas de conteúdo puro.</p>
+        </div>
+        <div class="promo-card reveal reveal-delay-3">
+          <div class="promo-icon">◎</div>
+          <h3>Um módulo por vez</h3>
+          <p>Acesso sequencial para evitar sobrecarga. Absorva, pratique, avance. A escrita exige presença. Cada módulo se desbloqueia ao concluir o anterior.</p>
+        </div>
+        <div class="promo-card reveal reveal-delay-4">
+          <div class="promo-icon">✧</div>
+          <h3>Para qualquer nível</h3>
+          <p>Do estudante ao profissional. Da curiosidade à maestria. A linguagem é universal, a prática é pessoal. Escreva melhor a cada dia, sem pressa.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETALHES NUMÉRICOS -->
+  <section id="detalhes">
+    <div class="container">
+      <div class="text-center">
+        <span class="section-label reveal">Metodologia</span>
+        <h2 class="section-title reveal">Teoria, prática, exemplos<br>e exercícios mentais</h2>
+      </div>
+      <div class="features-grid reveal">
+        <div class="feature-item">
+          <div class="feature-num">32</div>
+          <div class="feature-label">Linhas por módulo</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">1000</div>
+          <div class="feature-label">Total de linhas exatas</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">30</div>
+          <div class="feature-label">Módulos completos</div>
+        </div>
+        <div class="feature-item">
+          <div class="feature-num">100%</div>
+          <div class="feature-label">Gratuito com cupom</div>
+        </div>
+      </div>
+      <div class="testimonial reveal">
+        <p>Leia com calma, releia, anote e pratique. Que suas palavras sejam claras, precisas e belas.</p>
+        <div class="author">— Palavras & Fala</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CUPOM -->
+  <section id="cupom">
+    <div class="container">
+      <div class="coupon-wrapper reveal">
+        <span class="section-label" style="justify-content:center;">Acesso exclusivo</span>
+        <h2 class="section-title" style="font-size:2rem;">Use o cupom e acesse<br><span style="font-family:var(--font-hand); color:var(--accent); font-size:1.2em;">100% gratuito</span></h2>
+        <p class="section-desc centered" style="font-size:0.9rem;">Insira o código abaixo e desbloqueie todos os 30 módulos. Sem taxas, sem letras miúdas, sem surpresas.</p>
+
+        <div class="price-display">
+          <div class="price-original">R$ 197,00</div>
+          <div class="price-final" id="priceFinal" style="display:none;">GRATUITO</div>
+          <div class="price-note" id="priceNote">Aplique o cupom para liberar o acesso</div>
+        </div>
+
+        <div class="coupon-input-group">
+          <input type="text" class="coupon-input" id="couponInput" placeholder="Digite o cupom" autocomplete="off" maxlength="20">
+          <button class="btn-apply" id="applyBtn">Aplicar</button>
+        </div>
+        <div class="coupon-msg" id="couponMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MÓDULOS -->
+  <section id="modulos">
+    <div class="container">
+
+      <!-- Estado Bloqueado -->
+      <div class="modules-locked" id="modulesLocked">
+        <div class="lock-icon">🔒</div>
+        <h3>Conteúdo Bloqueado</h3>
+        <p>Use o cupom <strong style="color:var(--accent);">123gratis</strong> acima para desbloquear todos os 30 módulos gratuitamente.</p>
+        <a href="#cupom" class="btn btn-primary" style="font-size:0.85rem;">Aplicar Cupom</a>
+      </div>
+
+      <!-- Viewer -->
+      <div class="modules-viewer" id="modulesViewer">
+        <div class="module-top-bar">
+          <div class="module-counter">Módulo <span id="modCounter">1</span> de <span>30</span></div>
+          <div class="progress-track">
+            <div class="progress-bar-inner" id="progressBar" style="width:3.33%"></div>
+          </div>
+        </div>
+
+        <div class="module-card" id="moduleCard">
+          <div class="module-header">
+            <div class="module-number" id="modNumber">Módulo 01</div>
+            <div class="module-title" id="modTitle">O QUE É UMA PALAVRA</div>
+          </div>
+          <div class="module-body">
+            <div class="module-lines" id="modContent"></div>
+          </div>
+          <div class="module-nav">
+            <button class="btn-mod btn-mod-prev" id="prevBtn" disabled>← Anterior</button>
+            <button class="btn-mod btn-mod-next" id="nextBtn">Concluir e Avançar →</button>
+          </div>
+        </div>
+
+        <p style="text-align:center; margin-top:1.5rem; font-size:0.8rem; color:var(--text-muted);">
+          Progresso salvo automaticamente · Leia com calma
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-box reveal">
+        <h2>Que suas palavras sejam<br><span style="font-family:var(--font-hand); font-size:1.2em;">claras, precisas e belas</span></h2>
+        <p>O curso termina, o caminho continua. Avance com calma, rigor e paixão.</p>
+        <a href="#cupom" class="btn btn-primary">Começar Agora</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-brand">Palavras <span style="font-family:var(--font-hand); color:var(--accent);">&</span> Fala</div>
+    <div class="footer-tagline">Que cada vírgula respire, cada ponto conclua.</div>
+    <div class="footer-copy">© <span id="year"></span> Todos os direitos reservados.</div>
+  </footer>
+
+  <script>
+    // ===================== DADOS DOS 30 MÓDULOS =====================
+    const modules = [
+      ["O QUE É UMA PALAVRA", `Uma palavra é a menor unidade autônoma da linguagem
+Carrega som, grafia e significado em si mesma
+Nasce da necessidade humana de nomear o mundo
+Transforma pensamento abstrato em símbolo concreto
+Pode ser dita, escrita, sussurrada ou gritada
+Muda de forma conforme o tempo e a região
+Carrega história, cultura e identidade coletiva
+É ferramenta de comunicação e de poder
+Une pessoas, separa ideias, constrói pontes
+Sem palavras, o pensamento permanece preso
+Com palavras, a realidade ganha contorno
+Uma palavra bem escolhida evita mal-entendidos
+Uma palavra mal colocada gera confusão
+A palavra é ponte entre mente e papel
+Entre voz e ouvido, entre intenção e recepção
+Estudar palavras é estudar a humanidade
+Cada idioma organiza o mundo de forma única
+O português é rico em flexibilidade sonora
+Permite nuances que outras línguas não alcançam
+Dominar a palavra exige respeito e curiosidade
+Não basta conhecer, é preciso sentir o peso
+Algumas palavras curam, outras ferem
+A escolha revela caráter e preparo
+A palavra é semente do texto inteiro
+Cuidar dela é cuidar da própria comunicação
+Escrever começa na escuta atenta
+Ler é alimentar o reservatório lexical
+Falar é treinar a precisão oral
+Escrever é consolidar o entendimento
+A palavra é o primeiro degrau da arte textual
+Respeite-a, explore-a, aperfeiçoe-a diariamente`],
+      ["ORIGEM E ETIMOLOGIA", `Toda palavra tem uma genealogia invisível
+A etimologia revela de onde viemos linguisticamente
+O latim e o grego são pais do português moderno
+Muitas palavras sofreram desgaste fonético natural
+Outras foram adaptadas por contato cultural
+Árabe, tupi, francês e inglês deixaram marcas
+Conhecer a origem evita uso equivocado
+A etimologia ilumina o sentido original
+Às vezes o uso moderno distancia da raiz
+Isso é evolução, não necessariamente erro
+Palavras técnicas mantêm estruturas clássicas
+Termos médicos e jurídicos preservam latim
+Jargões científicos buscam precisão histórica
+A etimologia ensina humildade intelectual
+Mostra que nada surge do nada
+Cada vocábulo é um mapa de migrações
+Estudar raízes amplia a compreensão semântica
+Ajuda a memorizar famílias de palavras
+Derivação, composição e empréstimo são processos
+Entendê-los é decifrar a engrenagem lexical
+A origem explica irregularidades ortográficas
+Por que escrevemos com h, com ç, com x
+Por que certas sílabas são tônicas
+A história fonética responde essas dúvidas
+Não decore, compreenda o percurso
+A etimologia é bússola do estudioso
+Palavras antigas carregam sabedoria acumulada
+Neologismos nascem da necessidade atual
+Ambos convivem no mesmo ecossistema
+Respeite a linhagem, acolha a renovação
+A palavra viva nunca para de transformar
+Você é herdeiro e também criador desse fluxo`],
+      ["ESTRUTURA DAS PALAVRAS", `Toda palavra possui morfologia interna
+Radical é o núcleo do significado
+Afixos modificam sentido ou classe gramatical
+Prefixos antepõem, sufixos pospõem
+Infletem gênero, número, grau, tempo, modo
+A estrutura revela função e relação
+Palavras simples têm apenas radical
+Derivadas ganham camadas de sentido
+Compostas unem dois ou mais radicais
+A estrutura facilita a análise sintática
+Entender morfologia evita erros de concordância
+Ajuda na formação de neologismos conscientes
+Morfemas são peças de um quebra-cabeça lógico
+Cada alteração tem regra e propósito
+A flexão verbal é particularmente rica
+Conjugações organizam ação no tempo
+Verbos regulares seguem padrões previsíveis
+Irregulares guardam história fonética
+Paradigmas são mapas de uso correto
+Estudar estrutura é desmontar para reconstruir
+A análise morfológica treina o olhar crítico
+Palavras longas não são necessariamente complexas
+Às vezes a simplicidade esconde profundidade
+A estrutura permite economia de expressão
+Um sufixo pode substituir uma frase inteira
+Prefixos invertam ou intensificam sentidos
+Compreender isso é ganhar agilidade mental
+A morfologia é gramática aplicada
+Ela conecta forma e função de modo direto
+Use-a como ferramenta, não como obstáculo
+Pratique decompor e recompor palavras
+A clareza nasce do domínio da engrenagem interna`],
+      ["CLASSES GRAMATICAIS BÁSICAS", `Substantivo nomeia seres, coisas e ideias
+Adjetivo qualifica, delimita, matiza
+Verbo expressa ação, estado ou fenômeno
+Advérbio modifica verbo, adjetivo ou outro advérbio
+Pronome substitui ou acompanha o nome
+Artigo determina ou generaliza o substantivo
+Preposição estabelece relação entre termos
+Conjunção liga orações ou palavras
+Interjeição manifesta emoção súbita
+Numeral indica quantidade ou ordem
+Cada classe tem papel estrutural definido
+A combinação gera sentido completo
+Substantivo sem verbo é lista de objetos
+Verbo sem sujeito é ação sem origem
+A gramática organiza o caos comunicativo
+Não é prisão, é arquitetura do pensamento
+Dominar classes evita ambiguidades
+Facilita a escolha da palavra exata
+Permite variar o estilo sem perder clareza
+A classificação é ferramenta, não dogma
+Uso real muitas vezes transcende a teoria
+Mas a teoria explica o uso real
+Estude funções, não apenas rótulos
+Observe como as classes interagem na frase
+A harmonia surge da combinação adequada
+Excesso de adjetivos sufoca o substantivo
+Verbos precisos carregam a narrativa
+Advérbios bem dosados dão ritmo e foco
+Pronomes evitam repetição desnecessária
+Preposições costuram relações invisíveis
+Conjunções organizam o fluxo lógico
+Conheça as classes, domine a combinação
+Escrever é reger um pequeno universo sintático`],
+      ["O PODER DO PONTO FINAL", `O ponto encerra, define, cristaliza
+Sem ele, a frase não tem limite claro
+Indica pausa máxima na leitura mental
+Sinaliza conclusão de pensamento completo
+Dá descanso ao leitor e ao escritor
+Um ponto bem colocado evita confusão
+Dois pontos seguidos quebram o ritmo
+Ausência de ponto gera frase interminável
+O ponto final é autoridade na escrita
+Declara que a ideia está completa
+Não hesite em usá-lo quando necessário
+Frases curtas com ponto são mais claras
+O ponto organiza parágrafos e seções
+Ele estrutura o raciocínio em blocos
+Cada ponto é uma decisão consciente
+Escrever é saber quando parar
+O ponto final protege contra redundância
+Evita acumulação de ideias soltas
+Dá peso à última palavra antes dele
+Respeite-o como marco de conclusão
+Na revisão, verifique se cada ponto faz sentido
+Se a frase continua, talvez precise de vírgula
+Se a ideia mudou, o ponto é obrigatório
+O ponto final é silêncio necessário
+Ele prepara o terreno para o próximo pensamento
+Não o tema como interrupção
+Encare-o como respiro e organização
+Texto sem pontos é rio sem margem
+Com pontos, o leitor navega com segurança
+Domine o ponto, domine a clareza`],
+      ["A VÍRGULA COMO RESPIRAÇÃO", `A vírgula não é apenas regra gramatical
+É ritmo, é pausa, é intenção vocalizada
+Indica respiração na leitura silenciosa
+Separa elementos que convivem na frase
+Evita atropelo de ideias simultâneas
+Uma vírgula mal colocada inverte o sentido
+Uma vírgula ausente gera ambiguidade
+Ela organiza a hierarquia das informações
+Destaca o que é essencial do acessório
+Marca apostos, vocativos, enumerações
+Intercala orações subordinadas adjetivas
+Separa adjuntos adverbiais deslocados
+A vírgula é gesto de precisão textual
+Não se usa antes de sujeito simples
+Não se usa entre verbo e complemento direto
+Mas separa termos coordenados assindeticamente
+Domine as regras, mas ouça o ritmo
+A vírgula deve soar natural ao ler em voz alta
+Se a frase engasga, a vírgula pode faltar
+Se a frase corta abruptamente, sobra vírgula
+Ela é ponte entre gramática e musicalidade
+Use-a com consciência, não por hábito
+Releia sempre com atenção à pontuação
+A vírgula é microgestão da clareza
+Cada uma tem função específica e mensurável
+Estude exemplos, pratique correção ativa
+A vírgula bem posta eleva o texto
+A vírgula errada rebaixa a credibilidade
+Respeite-a como ferramenta de precisão
+Ela transforma confusão em harmonia textual`],
+      ["REGRAS DA VÍRGULA (ESSENCIAIS)", `Separa itens em enumeração homogênea
+Isola vocativo direto ao interlocutor
+Destaca aposto explicativo no meio da frase
+Separa orações coordenadas sindéticas adversativas
+Isola orações subordinadas adjetivas explicativas
+Marca deslocamento de adjunto adverbial
+Separa elementos repetidos ou enfáticos
+Intercala expressões transitórias ou conetivas
+Evita justaposição de sujeitos e verbos
+Não separa verbo de seu complemento direto
+Não separa sujeito de seu predicado
+Não isola oração substantiva sem necessidade
+Usa-se antes de e quando sujeitos diferem
+Isola datas, endereços e referências contextuais
+Separa termos de mesma função sintática
+Marca inversão de ordem direta intencional
+Isola oração intercalada ou parentética
+Separa itens de lista com complexidade interna
+Marca pausa após conectivo inicial longo
+Evita ambiguidade em estruturas coordenadas
+Regra geral: vírgula separa, não une indevidamente
+Sempre verifique a função sintática antes
+A vírgula é regra com exceções conscientes
+Conheça as padrões, aplique com critério
+A prática constante fixa o padrão correto
+Erros comuns nascem da pressa na escrita
+Revisão lenta revela vírgulas desnecessárias
+Ou ausentes onde deveriam estar
+Domine as regras, ganhe fluidez textual
+A vírgula correta é sinal de domínio linguístico`],
+      ["EXCEÇÕES E ARMADILHAS DA VÍRGULA", `A vírgula antes de e é opcional em alguns casos
+Obriga-se quando evita ambiguidade grave
+Proíbe-se quando separa sujeito composto simples
+Armadilha: usar vírgula por sotaque mental
+O ritmo oral nem sempre dita a escrita
+A gramática normativa prevalece na formalidade
+Exceção: vírgula em enumeração com e final
+Quando os termos são longos ou complexos
+Ou quando o e tem valor adversativo
+Armadilha: vírgula entre verbo e objeto
+Erro clássico que quebra a estrutura
+A correção exige atenção à função sintática
+Outra armadilha: vírgula isolando sujeito longo
+Parece natural, mas é gramaticalmente errado
+A solução é reestruturar a frase
+Ou aceitar a ordem direta sem interrupção
+Exceções confirmam regras quando bem analisadas
+Não são brechas para uso aleatório
+Estude casos reais de ambiguidade resolvida
+A vírgula errada cria leitura tortuosa
+A vírgula certa cria fluxo transparente
+Armadilha comum: excesso de vírgulas por insegurança
+Melhor errar por falta do que por excesso
+Mas o ideal é acertar por domínio
+Releia frases longas com lupa sintática
+Identifique núcleos, afastem-se os acessórios
+A vírgula deve servir, não dominar
+Conheça exceções, mas não se perca nelas
+A clareza é sempre o objetivo final`],
+      ["PONTO E VÍRGULA: O EQUILÍBRIO", `O ponto e vírgula é pausa intermediária
+Mais forte que vírgula, mais fraco que ponto
+Separa orações coordenadas sem conectivo
+Organiza enumerações complexas com vírgulas internas
+Indica relação de contraste ou continuidade
+Dá respiro sem encerrar o raciocínio
+É sinal de sofisticação quando bem usado
+Evita repetição excessiva de pontos finais
+Mantém unidade temática entre ideias próximas
+Separa itens de lista com descrições longas
+Marca transição suave entre parágrafos implícitos
+Não substitui ponto quando há mudança de assunto
+Não substitui vírgula quando a pausa é leve
+Uso correto exige sensibilidade estrutural
+É ponte entre fragmentos relacionados
+Dá elegância a textos acadêmicos e literários
+Evita fraseado truncado ou monótono
+Sinaliza maturidade na organização textual
+Não é obrigatório, mas é valioso
+Domine-o para ganhar variedade rítmica
+Use-o quando a vírgula não basta
+E o ponto corta demais a fluidez
+O ponto e vírgula é gesto de precisão
+Ele ordena sem fragmentar, conecta sem fundir
+Pratique em frases de média complexidade
+Releia em voz alta para testar a pausa
+Ajuste até soar natural e gramatical
+Ele é aliado do escritor consciente
+Respeite-o como ferramenta de harmonia`],
+      ["DOIS-PONTOS E ASPAS", `Os dois-pontos anunciam, explicam, enumeram
+Introduzem citações, exemplos, desdobramentos
+Preparam o leitor para o que vem
+Indicam que a próxima parte completa a anterior
+São seta apontando para detalhe ou consequência
+Não se usam sem relação direta com o anterior
+Aspas destacam citação literal exata
+Marcam termo em sentido figurado ou irônico
+Isolam título de obra quando não itálico
+Sinalizam neologismo ou uso não convencional
+Delimitam fala direta em narrativa
+Não substituem itálico em publicações modernas
+Os dois-pontos exigem continuidade lógica
+Sem explicação ou enumeração, ficam órfãos
+Aspas exigem propósito claro de destaque
+Uso excessivo enfraquece o texto principal
+Ambos são sinais de delimitação e foco
+Use-os com intenção, não por padrão
+Os dois-pontos organizam a expectativa
+Aspas protegem o sentido especial da palavra
+Juntos, criam estrutura de citação e análise
+Respeite a função de cada um
+Evite mistura com outros sinais sem necessidade
+A precisão nasce do uso consciente
+Releia para verificar se o anúncio foi cumprido
+Se a citação foi fiel, se o destaque foi útil
+Esses sinais são moldura do conteúdo
+Não são decoração, são orientação
+Domine-os, ganhe clareza e elegância textual`],
+      ["ESCRITA BONITA: CALIGRAFIA E ESTÉTICA", `Escrever bonito começa na intenção clara
+A caligrafia organiza o traço no papel
+Cada letra ganha forma, proporção e ritmo
+A beleza nasce da consistência e do cuidado
+Não é apenas estética, é respeito ao leitor
+O espaço entre palavras define a legibilidade
+A inclinação uniforme traz harmonia visual
+Curvas suaves, retas firmes, equilíbrio constante
+Praticar caligrafia é treinar paciência e foco
+Cada exercício fortalece o controle motor
+A escrita manual conecta mente e gesto
+Cada traço é decisão consciente e única
+Não existe beleza sem disciplina constante
+Erros corrigidos viram aprendizado visível
+A folha em branco é campo de cultivo
+Cada parágrafo é jardim de letras
+Escrever bonito é tornar o invisível visível
+Transformar pensamento em forma tangível
+A caligrafia revela estado emocional e técnico
+Letras trêmulas indicam pressa ou insegurança
+Letras firmes indicam domínio e calma
+Pratique diariamente, mesmo em pequenos textos
+A repetição consciente gera excelência
+Não compare seu início com a maestria alheia
+Cada mão tem ritmo e característica própria
+Respeite sua evolução, refine seus detalhes
+A escrita bonita é ponte entre arte e função
+Ela convida, não afasta o leitor
+Cuide da forma, honre o conteúdo`],
+      ["TIPOGRAFIA E VISUAL DAS PALAVRAS", `A tipografia organiza a palavra na tela e no papel
+Fontes serifadas trazem tradição e formalidade
+Fontes sem serifa trazem modernidade e limpeza
+A escolha define tom e credibilidade do texto
+Tamanho adequado garante conforto na leitura
+Espaçamento entre linhas evita cansaço visual
+Alinhamento à esquerda é mais natural ao olho
+Justificado exige hifenização cuidadosa
+Centralizado usa-se apenas em títulos curtos
+A hierarquia visual guia o percurso do leitor
+Títulos, subtítulos, corpo, notas, tudo tem função
+Contraste adequado destaca sem agredir
+Cores devem servir à legibilidade, não ao exibicionismo
+Negrito indica ênfase, itálico indica nuance
+Uso excessivo de estilos polui a mensagem
+A tipografia é arquitetura invisível do texto
+Boa escolha passa despercebida, má escolha grita
+Estude famílias tipográficas e seus usos
+Combine no máximo duas fontes por projeto
+Mantenha consistência em todo o documento
+A beleza tipográfica nasce da restrição consciente
+Cada detalhe contribui para a experiência total
+Texto bem diagramado é texto respeitado
+O visual deve servir ao significado
+Não subestime o poder da apresentação
+Uma palavra mal formatada perde força
+Uma palavra bem disposta ganha autoridade
+Domine a tipografia, eleve sua escrita`],
+      ["CLAREZA E ELEGÂNCIA NA FRASE", `Clareza não é simplicidade, é precisão
+Elegância não é enfeite, é adequação
+Uma frase clara diz exatamente o que pretende
+Sem rodeios, sem ambiguidades, sem excessos
+A elegância surge quando a forma respeita o fundo
+Escolha o verbo que carrega o sentido principal
+Evite nominalizações que engessam a ação
+Prefira voz ativa quando a autoria importa
+Use voz passiva quando o foco é o objeto
+Ordem direta facilita a compreensão imediata
+Inversão usa-se apenas para efeito específico
+Cada palavra deve ter função mensurável
+Se não acrescenta, subtrai da clareza
+Elegância é economia com propósito
+É saber o que omitir sem perder sentido
+Reescreva até cada sílaba justificar presença
+A frase elegante respira, não sufoca
+Ela guia o leitor sem arrastá-lo
+Evite jargão quando o comum basta
+Use termo técnico quando a precisão exige
+Clareza e elegância não são opostas
+São faces da mesma moeda comunicativa
+Pratique cortar o desnecessário sem ferir o essencial
+A revisão é laboratório de refinamento
+Cada versão aproxima do ideal inatingível
+Mas o esforço vale a excelência alcançada
+Escreva com mente aberta, revise com olho crítico
+A frase perfeita é meta, a frase clara é obrigação
+Honre ambas no seu processo diário`],
+      ["RITMO E MUSICALIDADE DO TEXTO", `O texto tem pulsação, cadência, respiração
+Frases curtas aceleram, frases longas desaceleram
+Alterne comprimentos para manter interesse
+Evite monotonia rítmica que adormece o leitor
+A musicalidade nasce da variação consciente
+Use aliteração e assonância com moderação
+Repetição intencional cria ênfase e memória
+Silêncios entre frases são tão importantes quanto sons
+Leia em voz alta para testar o fluxo
+O ouvido detecta descompassos que o olho ignora
+Pontuação é partitura da leitura mental
+Cada vírgula é semínima, cada ponto é pausa
+Ajuste a pontuação até o ritmo soar natural
+Evite acúmulo de palavras com mesmo som
+Varie sílabas tônicas para criar dinâmica
+O ritmo adequado depende do gênero textual
+Narrativa exige fluência, ensaio exige reflexão
+Técnico exige precisão, poético exige ressonância
+Conheça o ritmo do seu propósito
+Não force musicalidade onde a clareza basta
+Mas não ignore ritmo onde ele potencializa
+O texto musical é mais memorável e envolvente
+Ele convida à releitura, não à fuga
+Pratique escrever com ouvido atento
+Grave sua leitura, ouça, ajuste
+A musicalidade é habilidade treinável
+Não é dom, é escuta disciplinada
+Respeite o ritmo como elemento estrutural
+Ele transforma informação em experiência`],
+      ["VOCABULÁRIO RICO E PRECISO", `Riqueza não é quantidade, é adequação
+Precisão é escolher a palavra exata para o contexto
+Conhecer sinônimos evita repetição cansativa
+Dominar nuances evita generalizações imprecisas
+Leia amplamente para expandir o repertório
+Anote palavras novas com contexto de uso
+Revisite anotações regularmente para fixação
+Use dicionários etimológicos para compreender profundidade
+Evite arcaísmos sem propósito estilístico claro
+Não use neologismos sem necessidade real
+O vocabulário rico serve à ideia, não ao ego
+Palavra complexa mal usada revela insegurança
+Palavra simples bem usada revela domínio
+Precisão nasce da observação atenta do mundo
+Cada coisa, ação, estado tem nome específico
+Aprenda a distinguir matizes de sentido
+Pratique substituição consciente em textos próprios
+Teste qual palavra soa mais natural e correta
+O vocabulário é ferramenta do escritor
+Ferramenta certa facilita o trabalho
+Ferramenta errada complica sem necessidade
+Mantenha-o organizado, acessível, atualizado
+Não acumule sem utilizar ativamente
+A riqueza lexical é fruto de uso constante
+Escreva, revise, substitua, refine
+Cada versão melhora a escolha lexical
+A precisão é hábito, não acidente
+Cultive-a diariamente com curiosidade e rigor`],
+      ["SINÔNIMOS E MATIZES DE SENTIDO", `Sinônimos raramente são intercambiáveis sem perda
+Cada um carrega história, tom e contexto próprio
+Casa, lar, residência, morada, abrigo
+Todos apontam para lugar, mas com pesos diferentes
+Escolher sinônimo é escolher perspectiva
+Analise conotação antes de substituir
+Dicionários de sinônimos são guias, não réguas
+Teste no contexto real da sua frase
+Sinônimo formal pode soar artificial em diálogo
+Sinônimo coloquial pode fragilizar texto acadêmico
+Matizes de sentido são camadas de compreensão
+Dominá-los é ganhar precisão e sutileza
+Evite repetição mecânica com substituição aleatória
+Prefira reestruturar a frase quando necessário
+A variação lexical deve servir à clareza
+Não ao exibicionismo de repertório
+Pratique escrever o mesmo parágrafo três vezes
+Com vocabulário diferente, mantendo o sentido
+Observe como a escolha altera o tom
+O sinônimo certo ilumina, o errado opaca
+Estude campos semânticos para mapear opções
+Associe palavras por ideia, não por grafia
+A precisão nasce do confronto contextual
+Releia com foco exclusivo na escolha lexical
+Ajuste até cada palavra justificar presença
+Sinônimos são aliados quando bem compreendidos
+São armadilhas quando usados sem critério
+Domine matizes, domine a nuance do texto
+A riqueza está na escolha consciente`],
+      ["ANTÔNIMOS E CONTRASTES", `Antônimos revelam limites do significado
+Definem por oposição o que algo não é
+Claro e escuro, leve e pesado, rápido e lento
+O contraste organiza o pensamento binário
+Use antônimos para destacar diferenças
+Evite falsos opostos que confundem o leitor
+Alguns termos não têm antônimo direto
+Nesse caso, use negação ou perífrase clara
+O contraste textual cria dinamismo e tensão
+Parágrafos que alternam opostos mantêm interesse
+Use com parcimônia para não cansar
+O antônimo deve surgir naturalmente da ideia
+Não forçado como recurso artificial
+Estude pares opostos no seu campo de atuação
+Técnico, literário, cotidiano, cada um tem seus
+A oposição ajuda a memorizar significados
+Facilita a revisão e a autoavaliação
+Escreva frases que explorem contrastes reais
+Evite dicotomias simplistas em temas complexos
+O mundo raramente é preto ou branco
+Mas a linguagem usa oposição para clareza
+Respeite a nuance mesmo ao contrastar
+O antônimo é ferramenta de definição
+Não de redução injusta do sentido
+Use-o para iluminar, não para apagar
+Pratique identificar opostos em textos alheios
+Reescreva explorando inversões controladas
+O contraste bem dosado eleva a reflexão
+Ele mostra domínio sobre os extremos do sentido
+Domine antônimos, domine a dialética textual`],
+      ["POLISSEMIA E CONTEXTO", `Polissemia é quando uma palavra tem múltiplos sentidos
+Banco pode ser assento ou instituição financeira
+A diferença reside no contexto imediato
+Sem contexto, a palavra flutua sem direção
+Com contexto, ela ancora o significado preciso
+O leitor infere sentido pela vizinhança lexical
+Pela estrutura sintática, pelo tema geral
+Escreva com consciência dessa ambiguidade potencial
+Evite termos altamente polissêmicos sem apoio
+Ou forneça pistas claras na frase seguinte
+A polissemia é riqueza, não defeito linguístico
+Permite economia e criatividade controlada
+Na literatura, explora-se a ambiguidade proposital
+No técnico, evita-se a todo custo a confusão
+Conheça os sentidos mais comuns da palavra
+Antecipe como o leitor vai interpretar
+Teste com alguém alheio ao seu texto
+Se houver dúvida, o contexto está fraco
+Reforce com adjetivos, complementos ou exemplos
+A polissemia exige vigilância constante
+Não a tema, gerencie-a com estratégia
+Palavras com muitos sentidos são potentes
+Mas exigem moldura contextual sólida
+Pratique escrever frases com palavras polissêmicas
+Variando o contexto para mudar o sentido
+Observe como a vizinhança lexical direciona
+A polissemia bem usada é sofisticação
+Mal usada é armadilha de incompreensão
+Domine contexto, domine o sentido real
+A clareza nasce da ancoragem precisa`],
+      ["CONOTAÇÃO E DENOTAÇÃO", `Denotação é sentido literal, objetivo, dicionarizado
+Conotação é sentido figurado, emocional, cultural
+A mesma palavra muda de peso conforme o uso
+Coração denota órgão, conota afeto e coragem
+Escolher entre denotação e conotação é escolha de tom
+Textos técnicos exigem predominância denotativa
+Textos literários exploram a conotação livre
+Jornalismo equilibra ambos conforme a seção
+Publicidade usa conotação para persuadir
+Acadêmico usa denotação para comprovar
+Confundir os registros gera ruído comunicativo
+Não use metáfora em manual de instruções
+Não use definição seca em poesia lírica
+Conheça a fronteira, cruze-a com consciência
+A conotação enriquece, mas pode obscurecer
+A denotação clareia, mas pode ressecar
+O bom escritor sabe quando mudar de registro
+Adapta a palavra ao propósito e ao público
+Pratique identificar conotações em textos cotidianos
+Reescreva frases literais em versão figurada
+E vice-versa, mantendo a ideia central
+Observe como a escolha altera o impacto
+Conotação e denotação são dois lados da moeda
+Nenhum é superior, cada um tem função
+Domine a transição, ganhe versatilidade
+A palavra ganha vida na intenção do autor
+E morre na incompreensão do leitor
+Ponte os dois sentidos com clareza e arte`],
+      ["FIGURAS DE LINGUAGEM ESSENCIAIS", `Metáfora substitui por identidade implícita
+Comparação estabelece semelhança com conectivo
+Metonímia troca por relação de contiguidade
+Hipérbole exagera para enfatizar intensidade
+Ironia diz o oposto para criticar ou humorizar
+Eufemismo suaviza o desagradável ou tabu
+Antítese aproxima opostos para destacar tensão
+Personificação atribui humano ao inanimado
+Onomatopeia imita sons com letras e sílabas
+Aliteração repete consoantes para efeito sonoro
+Assonância repete vogais para criar musicalidade
+Anáfora repete início de versos ou frases
+Elipse omite termo subentendido pelo contexto
+Zeugma omite verbo já expresso anteriormente
+Silepse concorda por ideia, não por gramática
+Cada figura tem função retórica específica
+Use-as com propósito, não como enfeite
+O excesso empobrece, a medida enriquece
+Estude exemplos clássicos e contemporâneos
+Identifique figuras em leitura diária
+Reescreva frases planas com figura adequada
+Teste o impacto antes de publicar
+A figura mal usada vira clichê ou ruído
+A figura bem usada vira memória e emoção
+Domine as essenciais, explore as secundárias
+A retórica é ferramenta de persuasão e beleza
+Não substitua clareza por ornamento vazio
+Use figura quando a ideia exige mais que literal
+Pratique identificar, aplicar, revisar
+A figura de linguagem é alma do estilo
+Mas só respira quando ancorada no sentido
+Respeite-a como ponte entre razão e emoção`],
+      ["SINTAXE: ORDEM DAS PALAVRAS", `Sintaxe é a arquitetura da relação entre termos
+Ordem direta: sujeito, verbo, complemento
+Facilita compreensão imediata e universal
+Ordem inversa destaca, enfatiza, dramatiza
+Mas exige domínio para não confundir
+Colocação pronominal segue regras de proximidade
+Próclise antes de palavra atrativa
+Mesóclise em futuro e condicional sem atração
+Ênclise quando não há atração ou início absoluto
+A ordem afeta ritmo, foco e clareza
+Termos deslocados exigem vírgula ou pausa
+A sintaxe organiza a lógica do pensamento
+Sem ela, as palavras são amontoados sem direção
+Estude estruturas básicas antes de inovar
+A inovação sintática nasce do domínio da norma
+Não da ignorância das regras
+Pratique reordenar frases mantendo o sentido
+Observe como a ênfase muda com a posição
+A sintaxe é campo de experimentação segura
+Quando as bases são sólidas
+Evite inversões gratuitas que travam a leitura
+Use-as quando a ideia exige destaque natural
+A ordem correta é invisível quando funciona
+A ordem errada grita na primeira leitura
+Domine sintaxe, domine o fluxo do texto
+Ele deve guiar, não confundir o percurso
+Respeite a hierarquia dos elementos
+Construa frases que respiram e conectam
+A sintaxe é a espinha dorsal da comunicação`],
+      ["CONCORDÂNCIA E HARMONIA", `Concordância nominal ajusta gênero e número
+Concordância verbal ajusta pessoa e número
+São pilares da gramática normativa brasileira
+Desrespeitá-las gera ruído imediato na leitura
+Sujeito composto antes do verbo pede plural
+Sujeito composto depois do verbo permite singular
+Expressões partitivas exigem atenção ao núcleo
+Percentuais concordam com o referente ou com número
+Coletivos no singular levam verbo no singular
+A menos que especificados com complemento plural
+Concordância é harmonia entre partes do todo
+Não é adorno, é coerência estrutural
+Erros de concordância revelam pressa ou descuido
+A revisão atenta corrige a maioria das falhas
+Pratique identificar núcleos em frases longas
+Isole sujeito e verbo para testar a relação
+A concordância correta passa despercebida
+A errada interrompe a imersão no texto
+Domine as regras gerais, conheça as exceções
+A harmonia gramatical é base da credibilidade
+Textos desalinhados perdem autoridade
+Textos alinhados ganham confiança do leitor
+Use concordância como ferramenta de precisão
+Não como obstáculo à expressão pessoal
+A gramática organiza, não limita a voz
+Respeite-a para ser ouvido com clareza
+Concordância é pacto entre autor e leitor
+Cumpra-o com rigor e naturalidade`],
+      ["REGÊNCIA E PREPOSIÇÕES", `Regência define a relação entre verbo e complemento
+Alguns verbos exigem preposição específica
+Assistir a, visar a, preferir a, obedecer a
+Ignorar regência gera frase gramaticalmente torta
+Preposições são fios invisíveis que ligam ideias
+A, de, em, por, para, com, sem, sobre, entre
+Cada uma estabelece relação espacial, temporal, causal
+Uso incorreto altera sentido ou soa artificial
+Estude regência por verbo, não por memorização cega
+Entenda a lógica da relação exigida
+Alguns verbos mudam regência conforme o sentido
+Chegar em é coloquial, chegar a é normativo
+Ir para indica destino, ir a indica direção
+Preposição errada vicia a frase inteira
+Revisão focada em regência evita vícios comuns
+Pratique identificar complemento e preposição exigida
+Substitua por sinônimo para testar a relação
+A regência correta é sinal de domínio linguístico
+A errada é marca de descuido ou desconhecimento
+Domine regência, ganhe precisão estrutural
+A preposição é chave que abre ou fecha sentido
+Use-a com consciência, não por hábito oral
+A língua falada e escrita têm normas diferentes
+Respeite a escrita quando a formalidade exige
+Regência é mapa de relações gramaticais
+Siga-o para construir frases sólidas e claras
+A harmonia nasce da conexão adequada
+Não da justaposição aleatória de termos`],
+      ["ORTOGRAFIA E ACENTUAÇÃO", `Ortografia é convenção que padroniza a escrita
+Garante comunicação eficaz entre regiões
+Reformas atualizam, não apagam a história
+Acentuação marca tonicidade e distingue homônimos
+Agudas, graves, proparoxitonas têm regras claras
+Ditongos abertos, hiatos, trema (em desuso) têm funções
+Ortografia correta evita ambiguidade visual
+Palavra errada distrai, palavra certa invisibiliza
+Estude regras, mas pratique com leitura constante
+Dicionários são árbitros, não inimigos
+Use verificadores como apoio, não como muleta
+A ortografia é disciplina diária e silenciosa
+Erros comuns: excesso de h, confusão s/z/x, ç/ss
+Acentuação errada muda pronúncia e sentido
+Público e publico, pôde e pode, pé e pe
+Revisão ortográfica é etapa não negociável
+Não confie apenas na memória recente
+Confirme dúvidas, corrija com critério
+A ortografia é respeito ao leitor e à língua
+Não é pedantismo, é profissionalismo
+Pratique escrita consciente, não automática
+Pare, pense, escreva, verifique
+A correção ortográfica é hábito construído
+Não dom, não sorte, não genética
+Domine ortografia, ganhe credibilidade imediata
+A palavra bem grafada abre portas
+A mal grafada as fecha antes do conteúdo
+Respeite a forma, honre o significado
+A ortografia é a base da confiança textual`],
+      ["ERROS COMUNS E COMO EVITÁ-LOS", `Mau uso de acentos diferenciais obsoletos
+Confusão entre mas e mais, a e há
+Omissão de crase obrigatória ou uso indevido
+Concordância com sujeito deslocado mal identificado
+Regência verbal ignorada por influência oral
+Vírgula antes de sujeito ou entre verbo e objeto
+Ponto final ausente em período longo
+Frase nominal sem verbo quando a ação é essencial
+Excesso de gerúndio que alonga sem necessidade
+Uso indevido de onde como conectivo universal
+Estes erros são frequentes, não inevitáveis
+Consciência e revisão constante os previnem
+Crie checklist pessoal de erros recorrentes
+Verifique cada item antes de finalizar
+Peça leitura cruzada com colega atento
+O ouvido externo detecta falhas internas
+Não defenda erro por tradição ou hábito
+A língua evolui, mas a norma mantém clareza
+Corrija com humildade, aprenda com o equívoco
+O erro é professor disfarçado de tropeço
+Evite-o com preparo, não com medo
+Pratique escrita lenta e consciente
+A pressa é inimiga da precisão textual
+Releia em voz alta, detecte descompassos
+Ajuste pontuação, regência, concordância
+Cada revisão eleva o nível do texto
+O erro comum é porta de entrada para o aprimoramento
+Domine a prevenção, ganhe fluidez segura
+A escrita impecável nasce da atenção constante`],
+      ["REVISÃO E AUTOEDIÇÃO", `Revisar é olhar o texto como estranho
+Distanciar-se da autoria para avaliar clareza
+Leia em voz alta, detecte tropeços rítmicos
+Imprima ou mude fonte para renovar o olhar
+Verifique cada parágrafo por unidade de ideia
+Corte repetições desnecessárias sem dó
+Substitua palavras vagas por precisas
+Confirme pontuação, concordância, regência
+Teste transições entre blocos de texto
+A autoedição é diálogo consigo mesmo
+Entre o escritor apaixonado e o editor crítico
+Ambos são necessários, nenhum basta sozinho
+Pratique revisão em camadas: estrutura, frase, palavra
+Não tente corrigir tudo na primeira leitura
+Foque em um aspecto por vez
+Evite edição excessiva que mata a voz original
+Mantenha o núcleo da intenção intacto
+A revisão é polimento, não reconstrução total
+Use ferramentas digitais como apoio complementar
+Mas não delegue o julgamento humano
+O olho treinado detecta o que algoritmo ignora
+Reserve tempo específico para revisar
+Não misture escrita e edição no mesmo momento
+Separe criação e crítica para ganhar eficácia
+A revisão constante eleva a qualidade textual
+Ela transforma rascunho em obra apresentável
+Domine autoedição, ganhe independência criativa
+O texto pronto nasce do texto revisto
+Com paciência, rigor e amor pelo detalhe`],
+      ["ESTILO PESSOAL E VOZ AUTORAL", `Estilo não é enfeite, é assinatura intelectual
+Nasce da combinação única de escolhas lexicais
+Da cadência pessoal, da preferência estrutural
+Da forma de observar e descrever o mundo
+Não se imita estilo, desenvolve-se com prática
+A voz autoral é fruto de leitura e escrita constante
+Não se força, emerge quando o domínio é real
+Evite imitação artificial de autores consagrados
+Respeite influências, mas não as copie
+Seu estilo é sua forma de respirar no papel
+Reconheça padrões repetitivos nos seus textos
+Varie conscientemente para não cristalizar
+O estilo maduro é flexível, não rígido
+Adapta-se ao gênero, ao público, ao propósito
+Mas mantém traços reconhecíveis de autenticidade
+Não confunda estilo com excentricidade
+Nem com simplificação excessiva ou complexidade vazia
+A voz autoral é clara, coesa, intencional
+Ela comunica ideia e transmite presença
+Pratique escrever sobre o mesmo tema em tons diferentes
+Observe qual soa mais natural e verdadeiro
+O estilo não é destino, é construção diária
+Revise não apenas o que diz, mas como diz
+Ajuste até a forma servir ao fundo
+Sem dominá-lo, sem sufocá-lo
+Domine estilo, domine sua presença textual
+A palavra ganha alma quando é sua
+Escreva com verdade, revise com rigor
+A voz autoral é seu legado linguístico`],
+      ["EXERCÍCIOS DE ESCRITA CRIATIVA", `Escreva cinquenta palavras sem repetir raiz
+Reescreva um parágrafo trocando todos os verbos
+Transforme notícia em narrativa em terceira pessoa
+Descreva um objeto usando apenas metáforas
+Escreva diálogo sem usar verbo dizer ou seus sinônimos
+Construa frase com ordem inversa mantendo clareza
+Substitua cinco advérbios por estruturas verbais precisas
+Escreva texto usando apenas frases curtas
+Depois reescreva usando apenas frases longas
+Compare impacto, ritmo e compreensão
+Crie enumeração com vírgulas, depois com ponto e vírgula
+Analise diferença de fluidez e hierarquia
+Escreva parágrafo sem usar a letra e
+Observe como a restrição força escolhas conscientes
+Reescreva texto alheio corrigindo erros de regência
+Explique cada correção em nota de rodapé
+Escreva definição de palavra comum usando conotação
+Depois usando denotação, compare efeitos
+Pratique caligrafia diária com foco em proporção
+Escreva à mão, depois digitalize, compare legibilidade
+Crie lista de dez sinônimos e use cada um em contexto diferente
+Verifique matizes de sentido e adequação
+Escreva texto invertendo sujeito e predicado
+Mantendo coerência e corrigindo concordância
+Pratique revisão em camadas, cronometrando cada etapa
+Observe como o tempo afasta o viés autoral
+Os exercícios são laboratório de domínio
+Não são obrigação, são oportunidade
+Repita, varie, desafie, refine
+A escrita criativa é músculo que se exercita
+Não talento que se espera passivamente
+Domine a prática, domine a expressão`],
+      ["LEITURA COMO FONTE DE INSPIRAÇÃO", `Ler é alimentar o reservatório lexical
+É observar como mestres resolvem problemas textuais
+É absorver ritmo, estrutura, tom, pontuação
+Não leia apenas por informação, leia por forma
+Analise como a vírgula respira no texto alheio
+Como o ponto final organiza o pensamento
+Como a escolha lexical cria atmosfera
+Observe transições, elipses, ênfases, silêncios
+Anote frases que soam perfeitas, descubra porquê
+Desmonte parágrafos que te prendem, entenda a engrenagem
+Leia gêneros diferentes para ampliar repertório
+Técnico, literário, jornalístico, acadêmico, poético
+Cada um ensina solução específica para desafio textual
+Não copie, assimile princípios, não superfícies
+A leitura atenta é estudo silencioso e contínuo
+Marque, sublinhe, anote, questione, releia
+O bom escritor é leitor voraz e crítico
+Que transforma consumo em produção consciente
+Evite leitura passiva que apenas consome palavras
+Pratique leitura ativa que desmonta e reconstrói
+Compare versões do mesmo texto em autores diferentes
+Observe escolhas, descarte, acertos, estratégias
+A leitura é espelho e janela do escritor
+Reflete seus limites, abre novos caminhos
+Reserve tempo diário para leitura intencional
+Não apenas por prazer, por aprendizado técnico
+A inspiração nasce do confronto com a excelência
+Não do vazio que espera milagre
+Domine leitura, domine a fonte do texto
+A palavra alheia ensina a palavra sua`],
+      ["CONCLUSÃO: O CAMINHO DA ESCRITA REFINADA", `O domínio da palavra é jornada sem fim
+Cada dia traz nova nuance, nova descoberta
+A vírgula, o ponto, a escolha lexical
+São ferramentas que se afiam com uso consciente
+Não busque perfeição, busque progresso constante
+Reescreva, releia, revise, refine
+Aceite que o texto é organismo vivo
+Que muda com seu crescimento intelectual
+Escreva com clareza, revise com rigor
+Publique com humildade, aprenda com o feedback
+A escrita bonita nasce do respeito ao leitor
+E do compromisso com a verdade da ideia
+Não use pontuação como ornamento
+Use-a como estrutura de sentido
+Não acumule palavras por vaidade lexical
+Escolha-as por necessidade e precisão
+O caminho é diário, silencioso, persistente
+Não há atalho para o domínio textual
+Há prática, atenção, estudo, correção
+Há amor pela forma e respeito pelo fundo
+Você agora possui mapa, bússola, ferramentas
+O restante depende do seu passo constante
+Escreva, mesmo quando duvidar
+Revise, mesmo quando cansar
+Publique, mesmo quando imperfecto
+Aprenda, sempre, com cada palavra posta
+O curso termina, o caminho continua
+Que sua escrita seja clara, precisa, bela
+Que cada vírgula respire, cada ponto conclua
+Que cada palavra honre a intenção original
+Avance com calma, rigor e paixão
+O texto é espelho da mente que o produz
+Cuide dele, cuide de si, escreva melhor a cada dia`]
+    ];
+
+    // ===================== ESTADO =====================
+    let currentMod = parseInt(localStorage.getItem('pf_current')) || 0;
+    let unlocked = isFree();
+
+    function isFree() {
+      return localStorage.getItem('pf_unlocked') === 'true';
+    }
+
+    // ===================== ELEMENTOS =====================
+    const navbar = document.getElementById('navbar');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const couponInput = document.getElementById('couponInput');
+    const applyBtn = document.getElementById('applyBtn');
+    const couponMsg = document.getElementById('couponMsg');
+    const priceFinal = document.getElementById('priceFinal');
+    const priceNote = document.getElementById('priceNote');
+    const modulesLocked = document.getElementById('modulesLocked');
+    const modulesViewer = document.getElementById('modulesViewer');
+    const modCounter = document.getElementById('modCounter');
+    const progressBar = document.getElementById('progressBar');
+    const modNumber = document.getElementById('modNumber');
+    const modTitle = document.getElementById('modTitle');
+    const modContent = document.getElementById('modContent');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const moduleCard = document.getElementById('moduleCard');
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ===================== NAVBAR SCROLL =====================
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ===================== MOBILE MENU =====================
+    menuToggle.addEventListener('click', () => {
+      menuToggle.classList.toggle('active');
+      mobileMenu.classList.toggle('open');
+      document.body.style.overflow = mobileMenu.classList.contains('open') ? 'hidden' : '';
+    });
+    function closeMenu() {
+      menuToggle.classList.remove('active');
+      mobileMenu.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    // ===================== SCROLL REVEAL =====================
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    // ===================== CUPOM =====================
+    applyBtn.addEventListener('click', () => {
+      const code = couponInput.value.trim().toLowerCase();
+      if (code === '123gratis') {
+        localStorage.setItem('pf_unlocked', 'true');
+        couponInput.disabled = true;
+        applyBtn.textContent = '✓ Ativo';
+        applyBtn.classList.add('active');
+        couponMsg.textContent = '✓ Cupom aplicado! Todos os 30 módulos foram desbloqueados.';
+        couponMsg.className = 'coupon-msg success';
+        priceFinal.style.display = 'block';
+        priceFinal.className = 'price-final free';
+        priceFinal.textContent = 'GRATUITO';
+        priceNote.textContent = 'Acesso completo liberado';
+        unlockModules();
+      } else {
+        couponMsg.textContent = '✕ Cupom inválido. Verifique e tente novamente.';
+        couponMsg.className = 'coupon-msg error';
+        couponInput.style.borderColor = '#D9534F';
+        setTimeout(() => { couponInput.style.borderColor = ''; }, 2000);
+      }
+    });
+
+    couponInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') applyBtn.click();
+    });
+
+    // ===================== DESBLOQUEAR =====================
+    function unlockModules() {
+      modulesLocked.style.display = 'none';
+      modulesViewer.classList.add('active');
+      renderModule();
+    }
+
+    function renderModule() {
+      if (currentMod < 0) currentMod = 0;
+      if (currentMod >= modules.length) currentMod = modules.length - 1;
+
+      const m = modules[currentMod];
+      modNumber.textContent = `Módulo ${String(currentMod + 1).padStart(2, '0')}`;
+      modTitle.textContent = m[0];
+      modCounter.textContent = currentMod + 1;
+      progressBar.style.width = `${((currentMod + 1) / modules.length) * 100}%`;
+
+      // Renderizar linhas com animação escalonada
+      modContent.innerHTML = '';
+      const lines = m[1].split('\n');
+      lines.forEach((line, i) => {
+        const div = document.createElement('div');
+        div.className = 'line-item';
+        div.textContent = line;
+        div.style.animationDelay = `${i * 0.04}s`;
+        modContent.appendChild(div);
+      });
+
+      prevBtn.disabled = currentMod === 0;
+      nextBtn.textContent = currentMod === modules.length - 1 ? '✓ Jornada Concluída' : 'Concluir e Avançar →';
+
+      // Animação 3D suave no card
+      moduleCard.style.transform = 'perspective(1200px) rotateY(4deg) scale(0.98)';
+      moduleCard.style.opacity = '0.7';
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          moduleCard.style.transform = 'perspective(1200px) rotateY(0deg) scale(1)';
+          moduleCard.style.opacity = '1';
+        });
+      });
+
+      localStorage.setItem('pf_current', currentMod);
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentMod > 0) { currentMod--; renderModule(); }
+    });
+    nextBtn.addEventListener('click', () => {
+      if (currentMod < modules.length - 1) { currentMod++; renderModule(); }
+    });
+
+    // ===================== INIT =====================
+    if (unlocked) {
+      priceFinal.style.display = 'block';
+      priceFinal.className = 'price-final free';
+      priceFinal.textContent = 'GRATUITO';
+      priceNote.textContent = 'Acesso completo liberado';
+      couponInput.disabled = true;
+      applyBtn.textContent = '✓ Ativo';
+      applyBtn.classList.add('active');
+      unlockModules();
+    }
+  </script>
+</body>
+</html>
